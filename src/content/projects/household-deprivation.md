@@ -112,7 +112,7 @@ Linked Tableau dashboards cover geography, change, multivariate structure and pr
 | Bayesian linear regression | 0.928 | 1.011 | 1.308 |
 | Random Forest (comparison) | 0.881 | 1.221 | 1.681 |
 
-The Bayesian regression outperformed both comparisons, and its 95% intervals contained 94.9% of observed values, close to nominal coverage. The report does not establish whether these metrics were calculated on held-out areas, so they demonstrate fit rather than out-of-sample performance.
+The Bayesian regression outperformed both comparisons, and its 95% intervals contained 94.9% of observed values, close to nominal coverage. The Bayesian predictions use leave-one-out cross-validation and the other models use five folds, so each area is predicted by a model that did not see it. The areas still come from the same two Censuses, so this does not test other periods or places.
 
 ### Usability evaluation
 
@@ -132,7 +132,7 @@ Uncertainty was hardest: two participants located the widest interval but could 
 - Income is absent; four or more bedrooms can indicate wealth rather than hardship.
 - Boundary apportionment assumes uniform deprivation within predecessor areas.
 - t-SNE separation is not global distance, and clusters are not causal.
-- Regression generalisation is uncertain without documented held-out evaluation.
+- Cross-validation covers these 175 areas only, not other periods or countries.
 - Rate changes may reflect population composition.
 - The usability sample is small.
 
@@ -143,7 +143,6 @@ This project makes two Censuses comparable at local-authority level and shows th
 Future work could:
 
 - test the sensitivity of results to boundary-apportionment assumptions;
-- report model performance on held-out authorities;
 - annotate how interval width relates to population size.
 
 ## 11. References

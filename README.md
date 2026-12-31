@@ -1,10 +1,19 @@
-# Triveni Dhamdhere — portfolio website
+# Triveni Dhamdhere: portfolio website
 
-A static website built with [Astro](https://astro.build) and published on GitHub Pages.
-The site is the full record of my work; the targeted CVs select from it and never add to it.
+Source code for **[dtriveni.github.io](https://dtriveni.github.io)**, a portfolio of data, analytics and AI projects. It is a static site built with [Astro](https://astro.build) and published on GitHub Pages.
 
-- `docs/WEBSITE_PLAN.md`: strategy, site map, design system, content and technical architecture
-- `docs/CONTENT_GAPS.md`: everything that must be confirmed before publishing
+## Projects on the site
+
+| Case study | Topic | Code |
+| --- | --- | --- |
+| [CellLineSelector](https://dtriveni.github.io/projects/celllineselector/) | AI-assisted cell line selection, group project | [Repository](https://github.com/UoB-AstraZeneca-25-26/UoB-GeneTraceAI-25-26) |
+| [Household Deprivation, 2011 vs 2021](https://dtriveni.github.io/projects/household-deprivation/) | Census analysis, Bayesian modelling and Tableau | [Repository](https://github.com/DTriveni/Visualising-Household-Deprivation-in-England-and-Wales) |
+| [AI Research Discourse, 2000–2021](https://dtriveni.github.io/projects/research-discourse-nlp/) | NLP on 24,677 arXiv abstracts, group project | [Repository](https://github.com/DTriveni/Evolution-of-AI-ML-NLP-Research-Discourse-2000-2021) |
+| [Clinical ML Deployment Diagnostics](https://dtriveni.github.io/projects/clinical-ml-generalisation/) | Research design for safer clinical models | [Repository](https://github.com/DTriveni/Pre-Deployment-Generalisation-Diagnostics-for-Clinical-Prediction-Models) |
+| [Akanksha school data](https://dtriveni.github.io/projects/akanksha-school-data/) | Education data and automation | Not public |
+| [ProblemSolvers Lab](https://dtriveni.github.io/projects/problemsolvers-lab/) | Programme data and evaluation | Not public |
+
+Planning notes are in [`docs/WEBSITE_PLAN.md`](docs/WEBSITE_PLAN.md) and open questions in [`docs/CONTENT_GAPS.md`](docs/CONTENT_GAPS.md).
 
 ---
 
@@ -102,37 +111,13 @@ Put images in `public/images/` and reference them in Markdown as `![Descriptive 
 
 ---
 
-## 4. Publish on GitHub Pages (first time)
+## 4. Publishing
 
-### Step 1: create the repository
+Every push to `main` runs the "Deploy to GitHub Pages" workflow in `.github/workflows/deploy.yml`. It builds the site and publishes it at [dtriveni.github.io](https://dtriveni.github.io), usually within two to three minutes. Progress is shown in the **Actions** tab.
 
-1. Sign in to GitHub as **DTriveni**.
-2. Create a new repository named exactly **`DTriveni.github.io`**. Make it **Public**. Don't add a README, licence or .gitignore (this project already has them).
+The build log also lists every open content marker. To block publishing while any remain, change `npm run gaps` to `npm run gaps:strict` in the workflow file.
 
-A repository with this exact name publishes at `https://dtriveni.github.io`. If you use any other name, see "Using a different repository name" below.
-
-### Step 2: push the code
-
-In a terminal, inside this folder:
-
-```bash
-git add .
-git commit -m "Publish portfolio site"
-git push -u origin main
-```
-
-If Git asks for a password, use a GitHub personal access token (GitHub → Settings → Developer settings → Personal access tokens), or sign in with GitHub Desktop instead.
-
-### Step 3: turn on GitHub Pages
-
-1. In the repository, open **Settings → Pages**.
-2. Under **Build and deployment → Source**, choose **GitHub Actions**.
-
-### Step 4: watch it deploy
-
-Open the **Actions** tab. The "Deploy to GitHub Pages" workflow runs on every push to `main`. When it shows a green tick, the site is live at `https://dtriveni.github.io`. The first run takes two to three minutes.
-
-The build log also lists every open content marker. To block publishing while any remain, change `npm run gaps` to `npm run gaps:strict` in `.github/workflows/deploy.yml`.
+If you copy this project to a new repository, open **Settings → Pages** and set **Source** to **GitHub Actions** first.
 
 ### Using a different repository name
 
