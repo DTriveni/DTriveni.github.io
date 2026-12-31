@@ -10,7 +10,7 @@ import remarkGaps from './src/lib/remark-gaps.mjs';
 const isDev = process.argv.includes('dev');
 
 export default defineConfig({
-  site: 'https://dtriveni.github.io',
+  site: 'https://trivenidhamdhere.com',
   base: '/',
   trailingSlash: 'always',
   integrations: [sitemap()],
