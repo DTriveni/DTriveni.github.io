@@ -12,16 +12,21 @@ Resolve an item by replacing its marker with the confirmed fact, or removing the
 | 2 | CellLineSelector held-out validation and concordance results, and the metric used | `projects/celllineselector.md` |
 | 3 | CellLineSelector datasets: which, and whether they can be named | `projects/celllineselector.md` |
 | 4 | Household deprivation: individual or group project (this also affects the CVs, which present it as your own work) | `projects/household-deprivation.md` |
-| 5 | Deprivation rate: exact definition and unit (for MAE/RMSE and the Newham figures) | `projects/household-deprivation.md` |
-| 6 | Were R², MAE, RMSE and interval coverage measured in-sample or on held-out areas? Nominal interval width? | `projects/household-deprivation.md` |
-| 7 | NLP project: your individual contribution | `projects/research-discourse-nlp.md` |
-| 8 | Clinical ML: which stages were run on data, and any results | `projects/clinical-ml-generalisation.md` |
-| 9 | eICU demo size: patients or ICU stays, and the hospital count | `projects/clinical-ml-generalisation.md` |
 | 10 | ProblemSolvers Lab: paid, part-time or voluntary | `data/experience.ts`, `projects/problemsolvers-lab.md` |
 | 11 | Permission to name the seven PSL partner organisations | `projects/problemsolvers-lab.md` |
 | 12 | Reap Benefit: 121,000+ students reached by the modules, or the programme's size | home page, Beyond the data (`pages/index.astro`) |
 | 13 | STEM programme: how the 40% participation rise was measured, and the baseline | `data/experience.ts` |
 | 14 | Unevidenced skills: R, JavaScript, Bash, Flask, Django, Power BI, Looker Studio, Matplotlib, Seaborn, Plotly, Git/GitHub, Linux, LaTeX. Currently shown only in local preview. Add where each was used, or remove. (Scikit-learn was left out because it is not in the master database.) | `data/skills.ts` |
+
+## Resolved from the project code
+
+| # | Answer |
+| --- | --- |
+| 5 | Percentage of households deprived in at least one dimension; errors are in percentage points |
+| 6 | Cross-validated: leave-one-out for the Bayesian regression, five folds for the others. Intervals are 95% |
+| 7 | Confirmed by the individual report: shared pipeline, terminology diffusion, project management and report assembly |
+| 8 | Data exploration only. The three stages have not been run |
+| 9 | 2,520 ICU stays from 186 hospitals |
 
 ## Useful — would make the site stronger
 

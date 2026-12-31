@@ -22,7 +22,7 @@ Clinical prediction models often perform well in development and then fail on ne
 
 - **Grade:** Distinction
 - **Code:** [GitHub repository](https://github.com/DTriveni/Pre-Deployment-Generalisation-Diagnostics-for-Clinical-Prediction-Models)
-- **Status:** research design with a specified evaluation; validation results are not yet reported
+- **Status:** research design with a specified evaluation. The eICU demo data has been explored; the three stages have not yet been validated
 - **Methods and tools:** Python, MMD, KL divergence, Wasserstein distance, leave-one-context-out permutation importance, eICU data, Jira, LaTeX
 
 ## 2. Aim
@@ -49,15 +49,15 @@ A separate Jira board holds a hypothetical 12-week plan for running the project 
 
 ## 5. Data and Preparation
 
-The primary dataset is the freely downloadable eICU Collaborative Research Database demo [10], a multi-hospital US intensive-care dataset with demographics, physiology scores, laboratory results, diagnoses and in-hospital mortality. Its hospitals provide the cross-context variation the framework needs; because each contributes few patients, they are grouped into four US regions.
+The primary dataset is the freely downloadable eICU Collaborative Research Database demo [10], a multi-hospital US intensive-care dataset with demographics, physiology scores, laboratory results, diagnoses and in-hospital mortality. The demo holds 2,520 ICU stays from 186 hospitals, which provide the cross-context variation the framework needs. Because each contributes few stays, they are grouped into four US regions.
 
-Preparation combines CSV tables, handles missing values and corrects age records, reusing the YAIB pipeline [11] for standard modelling. The data is US-only and around 80% Caucasian, which limits subgroup analysis.
+Preparation is designed to combine CSV tables, handle missing values and correct age records, reusing the YAIB pipeline [11] for standard modelling. The data is US-only and around 80% Caucasian, which limits subgroup analysis.
 
 ## 6. Methodology
 
 ### 6.1 Literature Review and Research Gap
 
-The review found strong tools for explaining generalisation failure after it happens, but few for predicting it beforehand; one landmark study saw accuracy fall from 0.72 within trial to 0.54 on independent trials [1]. Causal feature selection [6] and invariant risk minimisation [7] need expert causal graphs or multiple training environments, which clinical teams rarely have, so the framework integrates existing measures rather than proposing a new correction.
+The review found strong tools for explaining generalisation failure after it happens, but few for predicting it beforehand; one landmark study saw balanced accuracy fall from 0.72 within trial to 0.54 on independent trials [1]. Causal feature selection [6] and invariant risk minimisation [7] need expert causal graphs or multiple training environments, which clinical teams rarely have, so the framework integrates existing measures rather than proposing a new correction.
 
 ### 6.2 Stage 1: Divergence Scoring
 
@@ -103,7 +103,7 @@ Three baselines set the bar: naive cross-validation (current practice), importan
 | Dropping features harms specific groups | Check subgroup impact before removing shift-sensitive features; recalibrate if needed |
 | Governance breach | Follow PhysioNet terms; in UK settings, meet the Data (Use and Access) Act 2025 human-review and audit requirements |
 
-Regional differences are already visible: the Northeast has the highest mortality (11.9%, against 7.1% in the Midwest). A “low divergence” result for a whole population could still falsely reassure its least-represented patients.
+Regional differences are already visible: the Northeast has the highest mortality (11.9%, against 7.2% in the Midwest). A “low divergence” result for a whole population could still falsely reassure its least-represented patients.
 
 ## 10. Limitations
 
