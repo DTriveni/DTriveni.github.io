@@ -11,9 +11,9 @@ export const person = {
   // the home page shows a placeholder in preview and no photo when published.
   portrait: 'images/portrait.jpg',
   // Used in <title>, meta descriptions and Open Graph cards.
-  headline: 'Data science, data engineering and analytics',
+  headline: 'Early-stage AI product manager',
   description:
-    'Triveni Dhamdhere is a data professional and Chevening Scholar at the University of Bristol, building data pipelines, analytical systems and AI tools that turn fragmented data into evidence people can act on.',
+    'Triveni Dhamdhere is an early-stage AI product manager and Chevening Scholar at the University of Bristol, with a background in data, engineering and education programmes.',
 };
 
 // Anchors on the home page. Case-study pages link back to them.
